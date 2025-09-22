@@ -44,8 +44,12 @@ class Application(Model):
 
 class ApiToken(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
-    user = fields.ForeignKeyField("models.User", related_name="api_tokens", on_delete=fields.CASCADE)
-    application = fields.ForeignKeyField("models.Application", related_name="api_tokens", on_delete=fields.CASCADE)
+    user = fields.ForeignKeyField(
+        "models.User", related_name="api_tokens", on_delete=fields.CASCADE
+    )
+    application = fields.ForeignKeyField(
+        "models.Application", related_name="api_tokens", on_delete=fields.CASCADE
+    )
     token_hash = fields.CharField(max_length=255)
     created_at = fields.DatetimeField(auto_now_add=True)
     expires_at = fields.DatetimeField(null=True)
@@ -75,8 +79,12 @@ class Role(Model):
 
 class RoleIncludeRelation(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
-    parent_role = fields.ForeignKeyField("models.Role", related_name="included_roles", on_delete=fields.CASCADE)
-    child_role = fields.ForeignKeyField("models.Role", related_name="included_in_roles", on_delete=fields.CASCADE)
+    parent_role = fields.ForeignKeyField(
+        "models.Role", related_name="included_roles", on_delete=fields.CASCADE
+    )
+    child_role = fields.ForeignKeyField(
+        "models.Role", related_name="included_in_roles", on_delete=fields.CASCADE
+    )
 
     created_at = fields.DatetimeField(auto_now_add=True)
     created_by = fields.UUIDField()
@@ -171,8 +179,12 @@ class UserCompanyRelation(Model):
         related_name="user_company_relations",
         on_delete=fields.CASCADE,
     )
-    user = fields.ForeignKeyField("models.User", related_name="user_company_relations", on_delete=fields.CASCADE)
-    role = fields.ForeignKeyField("models.Role", related_name="user_company_relations", on_delete=fields.CASCADE)
+    user = fields.ForeignKeyField(
+        "models.User", related_name="user_company_relations", on_delete=fields.CASCADE
+    )
+    role = fields.ForeignKeyField(
+        "models.Role", related_name="user_company_relations", on_delete=fields.CASCADE
+    )
     application = fields.ForeignKeyField(
         "models.Application",
         related_name="roles",
@@ -188,7 +200,9 @@ class Subscription(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
     name = fields.CharField(max_length=255)
     price = fields.FloatField()
-    application = fields.ForeignKeyField("models.Application", related_name="subscriptions")
+    application = fields.ForeignKeyField(
+        "models.Application", related_name="subscriptions"
+    )
     description = fields.TextField(null=True)
     comment = fields.TextField(null=True)
 
@@ -204,7 +218,9 @@ class Subscription(Model):
 
 class SubscriptionDetails(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
-    subscription = fields.ForeignKeyField("models.Subscription", related_name="subscription_details")
+    subscription = fields.ForeignKeyField(
+        "models.Subscription", related_name="subscription_details"
+    )
     entity_name = fields.CharField(max_length=255)
     bd_table = fields.CharField(max_length=100)
     restriction = fields.IntField()
@@ -222,8 +238,12 @@ class SubscriptionDetails(Model):
 
 class CompanySubscription(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
-    company = fields.ForeignKeyField("models.Company", related_name="company_subscriptions")
-    subscription = fields.ForeignKeyField("models.Subscription", related_name="company_subscriptions")
+    company = fields.ForeignKeyField(
+        "models.Company", related_name="company_subscriptions"
+    )
+    subscription = fields.ForeignKeyField(
+        "models.Subscription", related_name="company_subscriptions"
+    )
 
     created_at = fields.DatetimeField(auto_now_add=True)
     created_by = fields.UUIDField()
@@ -237,7 +257,9 @@ class CompanySubscription(Model):
 
 class SubscriptionPayments(Model):
     id = fields.UUIDField(pk=True, default=uuid.uuid4)
-    company_subscription = fields.ForeignKeyField("models.CompanySubscription", related_name="payments")
+    company_subscription = fields.ForeignKeyField(
+        "models.CompanySubscription", related_name="payments"
+    )
     payment_external_id = fields.CharField(max_length=255, null=True)
     payment_date = fields.DateField()
     payment_amount = fields.FloatField()
